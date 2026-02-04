@@ -132,13 +132,12 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+    "Specialist Profil": {
+        # run before_save to catch status changes; our handler will check if it actually changed
+        "before_save": "portal_app.api.handlers.handle_specialist_status_before_save",
+    }
+}
 
 # Scheduled Tasks
 # ---------------
